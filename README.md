@@ -2,6 +2,17 @@
 
 A runnable emergency coordination web app based on the supplied frontend. The browser UI uses a JSON API; the server stores hospitals, bed availability, patient cases, and transfers in a persistent JSON file.
 
+## Netlify deployment
+
+The Netlify adapter serves the public frontend from `public/` and routes `/api/*` to a Node function. Hospital, case, and session data use Netlify Database (Postgres), not temporary function storage.
+
+1. Connect this repository and the `medigrid-deploy` branch to a Netlify site on the Free plan.
+2. Create a Netlify Database for the site. Netlify provides `NETLIFY_DB_URL` to functions when the database is active.
+3. Add the variables in `.env.example` to the site environment. Use unique long passwords for the admin and each hospital.
+4. Deploy and open the public `netlify.app` domain.
+
+Netlify's current Free plan includes 300 monthly credits with a hard limit and no auto-recharge; sites pause when the limit is reached instead of incurring overage charges. Database compute and bandwidth use those credits. Keep this prototype on Free and do not enable a paid plan or auto-recharge if your requirement is a $0 cap. See [Netlify Free plan details](https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/credit-based-pricing-plans/) and [Netlify Database limits](https://docs.netlify.com/build/data-and-storage/netlify-database/billing-and-usage/).
+
 ## Run locally
 
 Requires Node.js 20 or newer. No third-party npm packages are needed.
@@ -25,7 +36,7 @@ docker build -t medigrid .
 docker run --rm -p 3000:3000 -e NODE_ENV=production -e ADMIN_USER=admin -e ADMIN_PASSWORD='your-long-password' -e HOSPITAL_CITYGENERAL_PASSWORD='unique-password-1' -e HOSPITAL_SUNRISE_PASSWORD='unique-password-2' -e HOSPITAL_LIFECARE_PASSWORD='unique-password-3' -e HOSPITAL_GREENCROSS_PASSWORD='unique-password-4' -v medigrid-data:/app/data medigrid
 ```
 
-`railway.json` configures Docker builds and the `/api/health` check for Railway. Connect the GitHub repository to Railway, mount a persistent volume at `/app/data`, and set `DATA_DIR=/app/data`, `ADMIN_USER`, `ADMIN_PASSWORD`, and the four unique hospital password variables shown in `.env.example`. Generate a public domain in Railway after the first successful deployment. The volume keeps the JSON records across deploys. `render.yaml` is also included for Render.
+`railway.json` and `render.yaml` remain available for other hosts; the free Netlify path above uses Netlify Database and does not need a persistent disk volume.
 
 ## Features
 
