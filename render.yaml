@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: medigrid
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: medigrid-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASSWORD
+        generateValue: true

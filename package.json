@@ -1,0 +1,13 @@
+{
+  "name": "medigrid",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MediGrid emergency hospital bed coordination prototype",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
